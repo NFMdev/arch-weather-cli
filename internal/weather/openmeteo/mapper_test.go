@@ -126,6 +126,29 @@ func TestMapForecastResponseMapsDailyForecasts(t *testing.T) {
 		t.Fatalf("expected max wind 22.0, got %.1f", firstDay.MaxWindKmh)
 	}
 
+	if firstDay.PrecipitationProbabilityPct != 20 {
+		t.Fatalf(
+			"expected precipitation probability 20, got %d",
+			firstDay.PrecipitationProbabilityPct,
+		)
+	}
+
+	if firstDay.Sunrise.IsZero() {
+		t.Fatal("expected sunrise to be mapped")
+	}
+
+	if firstDay.Sunrise.Format("15:04") != "04:20" {
+		t.Fatalf("expected sunrise 04:20, got %s", firstDay.Sunrise.Format("15:04"))
+	}
+
+	if firstDay.Sunset.IsZero() {
+		t.Fatal("expected sunset to be mapped")
+	}
+
+	if firstDay.Sunset.Format("15:04") != "22:08" {
+		t.Fatalf("expected sunset 22:08, got %s", firstDay.Sunset.Format("15:04"))
+	}
+
 	secondDay := report.Daily[1]
 
 	if secondDay.Condition != "Rain" {
@@ -188,10 +211,24 @@ func TestMapForecastResponseMapsHourlyForecasts(t *testing.T) {
 		t.Fatalf("expected cloud cover 40, got %d", firstHour.CloudCoverPercent)
 	}
 
+	if firstHour.PrecipitationProbabilityPct != 10 {
+		t.Fatalf(
+			"expected first hourly precipitation probability 10, got %d",
+			firstHour.PrecipitationProbabilityPct,
+		)
+	}
+
 	secondHour := report.Hourly[1]
 
 	if secondHour.Condition != "Overcast" {
 		t.Fatalf("expected second hour condition Overcast, got %q", secondHour.Condition)
+	}
+
+	if secondHour.PrecipitationProbabilityPct != 35 {
+		t.Fatalf(
+			"expected second hourly precipitation probability 35, got %d",
+			secondHour.PrecipitationProbabilityPct,
+		)
 	}
 }
 
@@ -335,6 +372,51 @@ func TestMapForecastResponseMarksReportAsFreshOpenMeteoData(t *testing.T) {
 	}
 }
 
+func TestMapForecastResponseAllowsMissingExtendedForecastFields(t *testing.T) {
+	location := testLocation()
+	dto := testForecastResponseDTO()
+
+	dto.Daily.PrecipitationProbabilityMax = nil
+	dto.Daily.Sunrise = nil
+	dto.Daily.Sunset = nil
+	dto.Hourly.PrecipitationProbability = nil
+
+	report, err := mapForecastResponse(location, dto)
+	if err != nil {
+		t.Fatalf("expected no error, got %v", err)
+	}
+
+	if len(report.Daily) == 0 {
+		t.Fatal("expected daily forecasts")
+	}
+
+	if len(report.Hourly) == 0 {
+		t.Fatal("expected hourly forecasts")
+	}
+
+	if report.Daily[0].PrecipitationProbabilityPct != 0 {
+		t.Fatalf(
+			"expected missing daily probability to map to 0, got %d",
+			report.Daily[0].PrecipitationProbabilityPct,
+		)
+	}
+
+	if !report.Daily[0].Sunrise.IsZero() {
+		t.Fatalf("expected missing sunrise to map to zero time, got %v", report.Daily[0].Sunrise)
+	}
+
+	if !report.Daily[0].Sunset.IsZero() {
+		t.Fatalf("expected missing sunset to map to zero time, got %v", report.Daily[0].Sunset)
+	}
+
+	if report.Hourly[0].PrecipitationProbabilityPct != 0 {
+		t.Fatalf(
+			"expected missing hourly probability to map to 0, got %d",
+			report.Hourly[0].PrecipitationProbabilityPct,
+		)
+	}
+}
+
 func testLocation() domain.Location {
 	return domain.Location{
 		City:      "Copenhagen",
@@ -361,23 +443,33 @@ func testForecastResponseDTO() forecastResponseDTO {
 			WindDirection10m:    240,
 		},
 		Daily: dailyDTO{
-			Time:             []string{"2026-06-10", "2026-06-11"},
-			WeatherCode:      []int{2, 61},
-			Temperature2mMax: []float64{20.1, 19.3},
-			Temperature2mMin: []float64{12.5, 11.8},
-			PrecipitationSum: []float64{0.0, 2.4},
-			WindSpeed10mMax:  []float64{22.0, 28.0},
+			Time:                        []string{"2026-06-10", "2026-06-11"},
+			WeatherCode:                 []int{2, 61},
+			Temperature2mMax:            []float64{20.1, 19.3},
+			Temperature2mMin:            []float64{12.5, 11.8},
+			PrecipitationSum:            []float64{0.0, 2.4},
+			PrecipitationProbabilityMax: []int{20, 75},
+			WindSpeed10mMax:             []float64{22.0, 28.0},
+			Sunrise: []string{
+				"2026-06-10T04:20",
+				"2026-06-11T04:19",
+			},
+			Sunset: []string{
+				"2026-06-10T22:08",
+				"2026-06-11T22:09",
+			},
 		},
 		Hourly: hourlyDTO{
-			Time:                []string{"2026-06-10T08:00", "2026-06-10T09:00"},
-			Temperature2m:       []float64{14.2, 15.0},
-			ApparentTemperature: []float64{13.8, 14.6},
-			RelativeHumidity2m:  []int{70, 68},
-			Precipitation:       []float64{0.0, 0.1},
-			WeatherCode:         []int{2, 3},
-			CloudCover:          []int{40, 60},
-			PressureMSL:         []float64{1015.0, 1015.1},
-			WindSpeed10m:        []float64{16.0, 17.5},
+			Time:                     []string{"2026-06-10T08:00", "2026-06-10T09:00"},
+			Temperature2m:            []float64{14.2, 15.0},
+			ApparentTemperature:      []float64{13.8, 14.6},
+			RelativeHumidity2m:       []int{70, 68},
+			Precipitation:            []float64{0.0, 0.1},
+			PrecipitationProbability: []int{10, 35},
+			WeatherCode:              []int{2, 3},
+			CloudCover:               []int{40, 60},
+			PressureMSL:              []float64{1015.0, 1015.1},
+			WindSpeed10m:             []float64{16.0, 17.5},
 		},
 	}
 }

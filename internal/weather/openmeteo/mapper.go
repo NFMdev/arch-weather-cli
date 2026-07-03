@@ -69,6 +69,18 @@ func mapDailyForecasts(timezone string, dto dailyDTO) []domain.DailyForecast {
 			continue
 		}
 
+		sunrise, err := parseOptionalOpenMeteoDateTime(
+			timezone,
+			dto.Sunrise,
+			i,
+		)
+
+		sunset, err := parseOptionalOpenMeteoDateTime(
+			timezone,
+			dto.Sunset,
+			i,
+		)
+
 		code := dto.WeatherCode[i]
 
 		forecasts = append(forecasts, domain.DailyForecast{
@@ -78,7 +90,13 @@ func mapDailyForecasts(timezone string, dto dailyDTO) []domain.DailyForecast {
 			Condition:       weatherCodeDescription(code),
 			WeatherCode:     code,
 			PrecipitationMM: dto.PrecipitationSum[i],
-			MaxWindKmh:      dto.WindSpeed10mMax[i],
+			PrecipitationProbabilityPct: optionalIntAt(
+				dto.PrecipitationProbabilityMax,
+				i,
+			),
+			MaxWindKmh: dto.WindSpeed10mMax[i],
+			Sunrise:    sunrise,
+			Sunset:     sunset,
 		})
 	}
 
@@ -108,13 +126,17 @@ func mapHourlyForecasts(timezone string, dto hourlyDTO) []domain.HourlyForecast 
 		code := dto.WeatherCode[i]
 
 		forecasts = append(forecasts, domain.HourlyForecast{
-			Time:              forecastTime,
-			TemperatureC:      dto.Temperature2m[i],
-			FeelsLikeC:        dto.ApparentTemperature[i],
-			Condition:         weatherCodeDescription(code),
-			WeatherCode:       code,
-			HumidityPercent:   dto.RelativeHumidity2m[i],
-			PrecipitationMM:   dto.Precipitation[i],
+			Time:            forecastTime,
+			TemperatureC:    dto.Temperature2m[i],
+			FeelsLikeC:      dto.ApparentTemperature[i],
+			Condition:       weatherCodeDescription(code),
+			WeatherCode:     code,
+			HumidityPercent: dto.RelativeHumidity2m[i],
+			PrecipitationMM: dto.Precipitation[i],
+			PrecipitationProbabilityPct: optionalIntAt(
+				dto.PrecipitationProbability,
+				i,
+			),
 			CloudCoverPercent: dto.CloudCover[i],
 			WindSpeedKmh:      dto.WindSpeed10m[i],
 		})
@@ -206,4 +228,33 @@ func minInts(values ...int) int {
 	}
 
 	return min
+}
+
+func optionalIntAt(values []int, index int) int {
+	if index < 0 || index >= len(values) {
+		return 0
+	}
+
+	return values[index]
+}
+
+func optionalStringAt(values []string, index int) string {
+	if index < 0 || index >= len(values) {
+		return ""
+	}
+
+	return values[index]
+}
+
+func parseOptionalOpenMeteoDateTime(
+	timezone string,
+	values []string,
+	index int,
+) (time.Time, error) {
+	value := optionalStringAt(values, index)
+	if value == "" {
+		return time.Time{}, nil
+	}
+
+	return parseOpenMeteoDateTime(timezone, value)
 }

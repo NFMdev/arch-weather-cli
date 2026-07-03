@@ -27,23 +27,27 @@ type currentDTO struct {
 }
 
 type hourlyDTO struct {
-	Time                []string  `json:"time"`
-	Interval            []int     `json:"interval"`
-	Temperature2m       []float64 `json:"temperature_2m"`
-	ApparentTemperature []float64 `json:"apparent_temperature"`
-	RelativeHumidity2m  []int     `json:"relative_humidity_2m"`
-	Precipitation       []float64 `json:"precipitation"`
-	WeatherCode         []int     `json:"weather_code"`
-	CloudCover          []int     `json:"cloud_cover"`
-	PressureMSL         []float64 `json:"pressure_msl"`
-	WindSpeed10m        []float64 `json:"wind_speed_10m"`
+	Time                     []string  `json:"time"`
+	Interval                 []int     `json:"interval"`
+	Temperature2m            []float64 `json:"temperature_2m"`
+	ApparentTemperature      []float64 `json:"apparent_temperature"`
+	RelativeHumidity2m       []int     `json:"relative_humidity_2m"`
+	Precipitation            []float64 `json:"precipitation"`
+	PrecipitationProbability []int     `json:"precipitation_probability"`
+	WeatherCode              []int     `json:"weather_code"`
+	CloudCover               []int     `json:"cloud_cover"`
+	PressureMSL              []float64 `json:"pressure_msl"`
+	WindSpeed10m             []float64 `json:"wind_speed_10m"`
 }
 
 type dailyDTO struct {
-	Time             []string  `json:"time"`
-	WeatherCode      []int     `json:"weather_code"`
-	Temperature2mMax []float64 `json:"temperature_2m_max"`
-	Temperature2mMin []float64 `json:"temperature_2m_min"`
-	PrecipitationSum []float64 `json:"precipitation_sum"`
-	WindSpeed10mMax  []float64 `json:"wind_speed_10m_max"`
+	Time                        []string  `json:"time"`
+	WeatherCode                 []int     `json:"weather_code"`
+	Temperature2mMax            []float64 `json:"temperature_2m_max"`
+	Temperature2mMin            []float64 `json:"temperature_2m_min"`
+	PrecipitationSum            []float64 `json:"precipitation_sum"`
+	PrecipitationProbabilityMax []int     `json:"precipitation_probability_max"`
+	WindSpeed10mMax             []float64 `json:"wind_speed_10m_max"`
+	Sunrise                     []string  `json:"sunrise"`
+	Sunset                      []string  `json:"sunset"`
 }
