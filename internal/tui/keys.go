@@ -28,12 +28,12 @@ type KeyMap struct {
 func DefaultKeyMap() KeyMap {
 	return KeyMap{
 		Up: key.NewBinding(
-			key.WithKeys("up", "k"),
-			key.WithHelp("↑/k", "previous day"),
+			key.WithKeys("up"),
+			key.WithHelp("↑", "previous day"),
 		),
 		Down: key.NewBinding(
-			key.WithKeys("down", "j"),
-			key.WithHelp("↓/j", "next day"),
+			key.WithKeys("down"),
+			key.WithHelp("↓", "next day"),
 		),
 		Refresh: key.NewBinding(
 			key.WithKeys("r"),
@@ -64,12 +64,12 @@ func DefaultKeyMap() KeyMap {
 			key.WithHelp("q", "quit"),
 		),
 		ScrollUp: key.NewBinding(
-			key.WithKeys("pgup", "u"),
-			key.WithHelp("u/pgup", "scroll up"),
+			key.WithKeys("pgup", "k"),
+			key.WithHelp("k/pgup", "scroll up"),
 		),
 		ScrollDown: key.NewBinding(
-			key.WithKeys("pgdown", "d"),
-			key.WithHelp("d/pgdn", "scroll down"),
+			key.WithKeys("pgdown", "j"),
+			key.WithHelp("j/pgdn", "scroll down"),
 		),
 		ScrollTop: key.NewBinding(
 			key.WithKeys("home", "g"),
