@@ -166,7 +166,7 @@ func weatherCodeDescription(code int) string {
 		return "Partly Cloudy"
 	case 3:
 		return "Overcast"
-	case 45, 28:
+	case 45, 48:
 		return "Fog"
 	case 51, 53, 55:
 		return "Drizzle"
