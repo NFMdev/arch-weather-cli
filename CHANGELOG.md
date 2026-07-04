@@ -1,5 +1,19 @@
 # Changelog
 
+## v0.7.0
+
+### Added
+- Added weather formatting helpers for symbols, temperatures, precipitation, probability, wind direction, and wind speed
+- Added weather symbols based on Open-Meteo weather codes
+- Added compass-style wind direction formatting
+- Added precipitation probability fields to daily forecasts
+- Added precipitation probability fields to hourly forecasts
+- Added Today/Tomorrow/weekday labels for daily forecasts
+- Added daily sunrise/sunset display when available
+
+### Fixed
+- Fixed scrolling behaviour, previously overriden by "set default" key
+
 ## v0.6.0
 
 ### Added

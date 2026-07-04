@@ -39,23 +39,27 @@ type WeatherMetrics struct {
 }
 
 type DailyForecast struct {
-	Date            time.Time `json:"date"`
-	MinTemperatureC float64   `json:"min_temperature_c"`
-	MaxTemperatureC float64   `json:"max_temperature_c"`
-	Condition       string    `json:"condition"`
-	WeatherCode     int       `json:"weather_code"`
-	PrecipitationMM float64   `json:"precipitation_mm"`
-	MaxWindKmh      float64   `json:"max_wind_kmh"`
+	Date                        time.Time `json:"date"`
+	MinTemperatureC             float64   `json:"min_temperature_c"`
+	MaxTemperatureC             float64   `json:"max_temperature_c"`
+	Condition                   string    `json:"condition"`
+	WeatherCode                 int       `json:"weather_code"`
+	PrecipitationMM             float64   `json:"precipitation_mm"`
+	PrecipitationProbabilityPct int       `json:"precipitation_probability_pct"`
+	MaxWindKmh                  float64   `json:"max_wind_kmh"`
+	Sunrise                     time.Time `json:"sunrise"`
+	Sunset                      time.Time `json:"sunset"`
 }
 
 type HourlyForecast struct {
-	Time              time.Time `json:"time"`
-	TemperatureC      float64   `json:"temperature_c"`
-	FeelsLikeC        float64   `json:"feels_like_c"`
-	Condition         string    `json:"condition"`
-	WeatherCode       int       `json:"weather_code"`
-	HumidityPercent   int       `json:"humidity_percent"`
-	PrecipitationMM   float64   `json:"precipitation_mm"`
-	CloudCoverPercent int       `json:"cloud_cover_percent"`
-	WindSpeedKmh      float64   `json:"wind_speed_kmh"`
+	Time                        time.Time `json:"time"`
+	TemperatureC                float64   `json:"temperature_c"`
+	FeelsLikeC                  float64   `json:"feels_like_c"`
+	Condition                   string    `json:"condition"`
+	WeatherCode                 int       `json:"weather_code"`
+	HumidityPercent             int       `json:"humidity_percent"`
+	PrecipitationMM             float64   `json:"precipitation_mm"`
+	PrecipitationProbabilityPct int       `json:"precipitation_probability_pct"`
+	CloudCoverPercent           int       `json:"cloud_cover_percent"`
+	WindSpeedKmh                float64   `json:"wind_speed_kmh"`
 }

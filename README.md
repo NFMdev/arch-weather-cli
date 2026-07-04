@@ -35,14 +35,14 @@ go run ./cmd/meteo --city Madrid --country ES
 | :---: | :---: |
 | q / ctrl+c | quit |
 | r | refresh |
-| ↑ / k | previous day |
-| ↓ / j | next day |
+| ↑ | previous day |
+| ↓ | next day |
 | s | open location search |
 | f | open favorites screen |
 | a | add current location to favorites |
 | d | set current location as default |
-| u / pgup | scroll up |
-| d / pgdown | scroll down |
+| k / pgup | scroll up |
+| j / pgdown | scroll down |
 | g / home | scroll top |
 | G / end | scroll bottom |
 | ? | toggle help |

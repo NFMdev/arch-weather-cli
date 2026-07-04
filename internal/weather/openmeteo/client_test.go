@@ -61,7 +61,10 @@ func TestClientGetForecastReturnsMappedWeatherReport(t *testing.T) {
 				"temperature_2m_max": [20.1, 19.3],
 				"temperature_2m_min": [12.5, 11.8],
 				"precipitation_sum": [0.0, 2.4],
-				"wind_speed_10m_max": [22.0, 28.0]
+				"precipitation_probability_max": [20],
+				"wind_speed_10m_max": [22.0, 28.0],
+				"sunrise": ["2026-06-10T04:20"],
+				"sunset": ["2026-06-10T22:08"]
 			},
 			"hourly": {
 				"time": ["2026-06-10T08:00", "2026-06-10T09:00"],
@@ -69,6 +72,7 @@ func TestClientGetForecastReturnsMappedWeatherReport(t *testing.T) {
 				"apparent_temperature": [13.8, 14.6],
 				"relative_humidity_2m": [70, 68],
 				"precipitation": [0.0, 0.1],
+				"precipitation_probability": [10],
 				"weather_code": [2, 3],
 				"cloud_cover": [40, 60],
 				"pressure_msl": [1015.0, 1015.1],

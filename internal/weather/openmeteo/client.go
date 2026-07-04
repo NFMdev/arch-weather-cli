@@ -105,6 +105,7 @@ func buildForecastURL(baseURL string, location domain.Location) (string, error) 
 		"apparent_temperature",
 		"relative_humidity_2m",
 		"precipitation",
+		"precipitation_probability",
 		"weather_code",
 		"cloud_cover",
 		"pressure_msl",
@@ -116,7 +117,10 @@ func buildForecastURL(baseURL string, location domain.Location) (string, error) 
 		"temperature_2m_max",
 		"temperature_2m_min",
 		"precipitation_sum",
+		"precipitation_probability_max",
 		"wind_speed_10m_max",
+		"sunrise",
+		"sunset",
 	}))
 
 	parsedURL.RawQuery = query.Encode()
