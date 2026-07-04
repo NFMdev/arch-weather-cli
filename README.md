@@ -1,23 +1,7 @@
 # Meteo TUI
 
 Meteo TUI is an interactive terminal weather dashboard built in Go for Linux terminal environments.
-
-The project currently uses Open-Meteo for geocoding and forecast data.
-
-## Current status
-
 Version: `v0.7.0`
-
-Meteo TUI currently supports:
-- real location resolution from city and country code
-- real weather forecast data from Open-Meteo
-- current weather panel
-- weather metrics panel
-- daily forecast list
-- hourly forecast for the selected day
-- keyboard navigation
-- XDG config path resolution
-- config loading and writing
 
 ## Run
 
