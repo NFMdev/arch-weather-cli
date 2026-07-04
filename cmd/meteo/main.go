@@ -24,7 +24,6 @@ func main() {
 	cacheDir := flag.String("cache", "", "custom forecast cache directory")
 	initConfig := flag.Bool("init-config", false, "create or update the config file and exit")
 	offline := flag.Bool("offline", false, "use cached forecast data only")
-	fail := flag.Bool("fail", false, "simulate weather loading failure")
 
 	flag.Parse()
 
@@ -35,7 +34,6 @@ func main() {
 		cacheDir:   *cacheDir,
 		initConfig: *initConfig,
 		offline:    *offline,
-		fail:       *fail,
 	})
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "meteo: %v\n", err)
@@ -82,13 +80,7 @@ func main() {
 	locationResolver := location.NewOpenMeteoResolver(httpClient)
 	locationSearcher := location.NewOpenMeteoSearcher(httpClient)
 	locationSearchService := app.NewLocationSearchService(locationSearcher)
-
-	var forecastProvider app.ForecastProvider
-	if resolvedOptions.fail {
-		forecastProvider = app.FailForecastProvider{}
-	} else {
-		forecastProvider = openmeteo.NewClient(httpClient)
-	}
+	forecastProvider := openmeteo.NewClient(httpClient)
 
 	weatherService := app.NewWeatherServiceWithCache(
 		locationResolver,

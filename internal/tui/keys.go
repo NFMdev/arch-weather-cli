@@ -22,11 +22,13 @@ type KeyMap struct {
 	Favorites      key.Binding
 	SetDefault     key.Binding
 	RemoveFavorite key.Binding
+
+	singleColumnKeys []key.Binding
+	multicolumnKeys  [][]key.Binding
 }
 
-// TODO: Separate single-column keys from multicolumn
 func DefaultKeyMap() KeyMap {
-	return KeyMap{
+	keys := KeyMap{
 		Up: key.NewBinding(
 			key.WithKeys("up"),
 			key.WithHelp("↑", "previous day"),
@@ -92,50 +94,56 @@ func DefaultKeyMap() KeyMap {
 			key.WithHelp("enter", "submit"),
 		),
 	}
+
+	keys.singleColumnKeys = []key.Binding{
+		keys.Up,
+		keys.Down,
+		keys.Search,
+		keys.Favorites,
+		keys.Quit,
+		keys.Help,
+		keys.AddFavorite,
+		keys.SetDefault,
+		keys.Refresh,
+		keys.ScrollUp,
+		keys.ScrollDown,
+	}
+
+	keys.multicolumnKeys = [][]key.Binding{
+		{
+			keys.Up,
+			keys.Down,
+		},
+		{
+			keys.ScrollUp,
+			keys.ScrollDown,
+			keys.ScrollTop,
+			keys.ScrollBottom,
+		},
+		{
+			keys.Refresh,
+			keys.Search,
+		},
+		{
+			keys.Favorites,
+			keys.AddFavorite,
+		},
+		{
+			keys.SetDefault,
+		},
+		{
+			keys.Help,
+			keys.Quit,
+		},
+	}
+
+	return keys
 }
 
 func (k KeyMap) ShortHelp() []key.Binding {
-	return []key.Binding{
-		k.Up,
-		k.Down,
-		k.Search,
-		k.Favorites,
-		k.Quit,
-		k.Help,
-		k.AddFavorite,
-		k.SetDefault,
-		k.Refresh,
-		k.ScrollUp,
-		k.ScrollDown,
-	}
+	return k.singleColumnKeys
 }
 
 func (k KeyMap) FullHelp() [][]key.Binding {
-	return [][]key.Binding{
-		{
-			k.Up,
-			k.Down,
-		},
-		{
-			k.ScrollUp,
-			k.ScrollDown,
-			k.ScrollTop,
-			k.ScrollBottom,
-		},
-		{
-			k.Refresh,
-			k.Search,
-		},
-		{
-			k.Favorites,
-			k.AddFavorite,
-		},
-		{
-			k.SetDefault,
-		},
-		{
-			k.Help,
-			k.Quit,
-		},
-	}
+	return k.multicolumnKeys
 }

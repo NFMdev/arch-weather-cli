@@ -260,26 +260,6 @@ func TestResolveStartupOptionsPreservesInitConfigFlag(t *testing.T) {
 	}
 }
 
-func TestResolveStartupOptionsPreservesFailFlag(t *testing.T) {
-	t.Parallel()
-
-	configPath := filepath.Join(t.TempDir(), "config.json")
-
-	resolved, err := resolveStartupOptions(startupOptions{
-		city:       "Copenhagen",
-		country:    "DK",
-		configPath: configPath,
-		fail:       true,
-	})
-	if err != nil {
-		t.Fatalf("expected no error, got %v", err)
-	}
-
-	if !resolved.fail {
-		t.Fatal("expected fail to be true")
-	}
-}
-
 func TestResolveStartupOptionsResolvesCustomCacheDir(t *testing.T) {
 	t.Parallel()
 

@@ -38,7 +38,6 @@ func (m Model) render() string {
 		case layoutModeCompactScrollable:
 			return m.renderCompactScrollableDashboard()
 
-		// TODO: If unknown mode return error screen
 		default:
 			return m.renderSmallTerminal()
 		}

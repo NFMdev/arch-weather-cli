@@ -21,7 +21,6 @@ type startupOptions struct {
 	cacheDir   string
 	initConfig bool
 	offline    bool
-	fail       bool
 }
 
 type resolvedStartupOptions struct {
@@ -31,7 +30,6 @@ type resolvedStartupOptions struct {
 	cacheDir   string
 	initConfig bool
 	offline    bool
-	fail       bool
 }
 
 func resolveStartupOptions(options startupOptions) (resolvedStartupOptions, error) {
@@ -82,7 +80,6 @@ func resolveStartupOptions(options startupOptions) (resolvedStartupOptions, erro
 		cacheDir:   cacheDir,
 		initConfig: options.initConfig,
 		offline:    options.offline,
-		fail:       options.fail,
 	}, nil
 }
 
