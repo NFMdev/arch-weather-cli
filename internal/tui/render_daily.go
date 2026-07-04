@@ -62,7 +62,7 @@ func (m Model) dailyForecastLine(
 	}
 
 	if sunTimeRange := formatSunTimeRange(forecast.Sunrise, forecast.Sunset); sunTimeRange != "" {
-		parts = append(parts, "🌣  "+sunTimeRange)
+		parts = append(parts, "🌣 - ☽  "+sunTimeRange)
 	}
 
 	return strings.Join(parts, "  ")
