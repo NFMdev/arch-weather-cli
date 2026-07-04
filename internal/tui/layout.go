@@ -8,6 +8,16 @@ const (
 
 	appHorizontalPadding = 4
 	panelHorizontalFrame = 6
+	panelVerticalFrame   = 4
+	panelHeaderLines     = 2
+)
+
+type layoutMode int
+
+const (
+	layoutModeTooSmall layoutMode = iota
+	layoutModeGrid
+	layoutModeCompactScrollable
 )
 
 func (m Model) terminalWidth() int {
@@ -59,4 +69,20 @@ func (m Model) compactViewportHeight() int {
 	}
 
 	return height
+}
+
+func (m Model) layoutMode() layoutMode {
+	if m.width > 0 && m.height > 0 {
+		if m.width < minTerminalWidth || m.height < minTerminalHeight {
+			return layoutModeTooSmall
+		}
+	}
+
+	if m.width >= 100 &&
+		m.height > 0 &&
+		m.dashboardContentHeight() >= minimumDashboardGridContentHeight() {
+		return layoutModeGrid
+	}
+
+	return layoutModeCompactScrollable
 }

@@ -18,10 +18,16 @@ func TestIsTerminalTooSmall(t *testing.T) {
 			expected: layoutModeCompactScrollable,
 		},
 		{
-			name:     "normal terminal",
+			name:     "grid terminal",
 			width:    100,
-			height:   30,
+			height:   34,
 			expected: layoutModeGrid,
+		},
+		{
+			name:     "wide but not tall enough for grid",
+			width:    100,
+			height:   33,
+			expected: layoutModeCompactScrollable,
 		},
 		{
 			name:     "too narrow",
@@ -56,6 +62,34 @@ func TestIsTerminalTooSmall(t *testing.T) {
 				t.Fatalf("expected %v, got %v", tt.expected, got)
 			}
 		})
+	}
+}
+
+func TestDashboardLayoutKeepsGridColumnsEqualHeight(t *testing.T) {
+	t.Parallel()
+
+	model := Model{
+		width:  120,
+		height: 40,
+	}
+
+	layout := model.dashboardLayout()
+	leftHeight := layout.currentHeight + layout.metricsHeight + layout.dailyHeight
+
+	if leftHeight != layout.hourlyHeight {
+		t.Fatalf(
+			"expected left column height %d to equal right column height %d",
+			leftHeight,
+			layout.hourlyHeight,
+		)
+	}
+
+	if layout.hourlyHeight != layout.contentHeight {
+		t.Fatalf(
+			"expected hourly height %d to equal content height %d",
+			layout.hourlyHeight,
+			layout.contentHeight,
+		)
 	}
 }
 

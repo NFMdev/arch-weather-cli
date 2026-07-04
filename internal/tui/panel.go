@@ -3,6 +3,10 @@ package tui
 import "strings"
 
 func renderPanel(title string, lines []string, width int, height int) string {
+	if height > 0 {
+		lines = limitLines(lines, panelBodyLineCapacity(height))
+	}
+
 	contentLines := []string{
 		title,
 		"",
@@ -12,17 +16,38 @@ func renderPanel(title string, lines []string, width int, height int) string {
 
 	content := joinTruncatedLines(contentLines, innerWidthFor(width))
 
-	return panelStyle.
-		Width(width).
-		Height(height).
-		Render(content)
+	style := panelStyle.Width(width)
+	if height > 0 {
+		style = style.Height(height)
+	}
+
+	return style.Render(content)
 }
 
 func renderPanelWithRawContent(content string, width int, height int) string {
-	return panelStyle.
-		Width(width).
-		Height(height).
-		Render(content)
+	style := panelStyle.Width(width)
+	if height > 0 {
+		style = style.Height(height)
+	}
+
+	return style.Render(content)
+}
+
+func panelOuterHeightForBodyLines(lines int) int {
+	if lines < 0 {
+		lines = 0
+	}
+
+	return lines + panelHeaderLines + panelVerticalFrame
+}
+
+func panelBodyLineCapacity(panelHeight int) int {
+	capacity := panelHeight - panelVerticalFrame - panelHeaderLines
+	if capacity < 0 {
+		return 0
+	}
+
+	return capacity
 }
 
 func innerWidthFor(panelWidth int) int {
