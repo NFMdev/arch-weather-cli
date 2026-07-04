@@ -6,7 +6,7 @@ The project currently uses Open-Meteo for geocoding and forecast data.
 
 ## Current status
 
-Version: `v0.3.0`
+Version: `v0.7.0`
 
 Meteo TUI currently supports:
 - real location resolution from city and country code
