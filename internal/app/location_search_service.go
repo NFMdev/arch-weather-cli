@@ -7,13 +7,6 @@ import (
 	"github.com/nfmdev/meteo/internal/domain"
 )
 
-type LocationSearchService interface {
-	SearchLocations(
-		ctx context.Context,
-		query string,
-	) ([]domain.LocationSearchResult, error)
-}
-
 type LocationSearcher interface {
 	Search(
 		ctx context.Context,
@@ -21,19 +14,19 @@ type LocationSearcher interface {
 	) ([]domain.LocationSearchResult, error)
 }
 
-type RealLocationSearchService struct {
+type LocationSearchService struct {
 	searcher LocationSearcher
 }
 
 func NewLocationSearchService(
 	searcher LocationSearcher,
-) RealLocationSearchService {
-	return RealLocationSearchService{
+) LocationSearchService {
+	return LocationSearchService{
 		searcher: searcher,
 	}
 }
 
-func (s RealLocationSearchService) SearchLocations(
+func (s LocationSearchService) SearchLocations(
 	ctx context.Context,
 	query string,
 ) ([]domain.LocationSearchResult, error) {

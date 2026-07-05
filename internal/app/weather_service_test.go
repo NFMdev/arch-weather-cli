@@ -14,7 +14,7 @@ var (
 	errTestForecast = errors.New("test forecast error")
 )
 
-func TestRealWeatherServiceGetWeatherResolvesLocationAndGetsForecast(t *testing.T) {
+func TestWeatherServiceGetWeatherResolvesLocationAndGetsForecast(t *testing.T) {
 	t.Parallel()
 
 	location := testAppLocation()
@@ -72,7 +72,7 @@ func TestRealWeatherServiceGetWeatherResolvesLocationAndGetsForecast(t *testing.
 	}
 }
 
-func TestRealWeatherServiceGetWeatherReturnsLocationResolverError(t *testing.T) {
+func TestWeatherServiceGetWeatherReturnsLocationResolverError(t *testing.T) {
 	t.Parallel()
 
 	locationResolver := &fakeLocationResolver{
@@ -101,7 +101,7 @@ func TestRealWeatherServiceGetWeatherReturnsLocationResolverError(t *testing.T) 
 	}
 }
 
-func TestRealWeatherServiceGetWeatherReturnsForecastProviderError(t *testing.T) {
+func TestWeatherServiceGetWeatherReturnsForecastProviderError(t *testing.T) {
 	t.Parallel()
 
 	locationResolver := &fakeLocationResolver{
@@ -132,7 +132,7 @@ func TestRealWeatherServiceGetWeatherReturnsForecastProviderError(t *testing.T) 
 	}
 }
 
-func TestRealWeatherServiceGetWeatherWritesCacheAfterFreshSuccess(t *testing.T) {
+func TestWeatherServiceGetWeatherWritesCacheAfterFreshSuccess(t *testing.T) {
 	t.Parallel()
 
 	location := testAppLocation()
@@ -177,7 +177,7 @@ func TestRealWeatherServiceGetWeatherWritesCacheAfterFreshSuccess(t *testing.T) 
 	}
 }
 
-func TestRealWeatherServiceGetWeatherIgnoresCacheWriteError(t *testing.T) {
+func TestWeatherServiceGetWeatherIgnoresCacheWriteError(t *testing.T) {
 	t.Parallel()
 
 	location := testAppLocation()
@@ -216,7 +216,7 @@ func TestRealWeatherServiceGetWeatherIgnoresCacheWriteError(t *testing.T) {
 	}
 }
 
-func TestRealWeatherServiceGetWeatherFallsBackToCacheWhenLocationResolverFails(t *testing.T) {
+func TestWeatherServiceGetWeatherFallsBackToCacheWhenLocationResolverFails(t *testing.T) {
 	t.Parallel()
 
 	cachedReport := testAppWeatherReport(testAppLocation())
@@ -256,7 +256,7 @@ func TestRealWeatherServiceGetWeatherFallsBackToCacheWhenLocationResolverFails(t
 	}
 }
 
-func TestRealWeatherServiceGetWeatherFallsBackToCacheWhenForecastProviderFails(t *testing.T) {
+func TestWeatherServiceGetWeatherFallsBackToCacheWhenForecastProviderFails(t *testing.T) {
 	t.Parallel()
 
 	location := testAppLocation()
@@ -295,7 +295,7 @@ func TestRealWeatherServiceGetWeatherFallsBackToCacheWhenForecastProviderFails(t
 	}
 }
 
-func TestRealWeatherServiceGetWeatherReturnsOriginalErrorWhenFallbackCacheFails(t *testing.T) {
+func TestWeatherServiceGetWeatherReturnsOriginalErrorWhenFallbackCacheFails(t *testing.T) {
 	t.Parallel()
 
 	location := testAppLocation()
@@ -329,7 +329,7 @@ func TestRealWeatherServiceGetWeatherReturnsOriginalErrorWhenFallbackCacheFails(
 	}
 }
 
-func TestRealWeatherServiceGetWeatherOfflineReadsCacheOnly(t *testing.T) {
+func TestWeatherServiceGetWeatherOfflineReadsCacheOnly(t *testing.T) {
 	t.Parallel()
 
 	cachedReport := testAppWeatherReport(testAppLocation())
@@ -369,7 +369,7 @@ func TestRealWeatherServiceGetWeatherOfflineReadsCacheOnly(t *testing.T) {
 	}
 }
 
-func TestRealWeatherServiceGetWeatherOfflineRequiresCacheStore(t *testing.T) {
+func TestWeatherServiceGetWeatherOfflineRequiresCacheStore(t *testing.T) {
 	t.Parallel()
 
 	service := NewWeatherServiceWithCache(

@@ -9,11 +9,7 @@ import (
 
 var ErrWeatherUnavailable = errors.New("weather data is currently unavailable")
 
-type WeatherService interface {
-	GetWeather(ctx context.Context, city string, country string) (domain.WeatherReport, error)
-}
-
-type RealWeatherService struct {
+type WeatherService struct {
 	locationResolver LocationResolver
 	forecastProvider ForecastProvider
 	cacheStore       ForecastCacheStore
@@ -24,19 +20,11 @@ type WeatherServiceOptions struct {
 	Offline bool
 }
 
-// TODO: remove fail weather service before releasing v1.0
-// Keeping it for development testing
-type FailWeatherService struct {
-	locationResolver LocationResolver
-	forecastProvider ForecastProvider
-	shouldFail       bool
-}
-
 func NewWeatherService(
 	locationResolver LocationResolver,
 	forecastProvider ForecastProvider,
-) RealWeatherService {
-	return RealWeatherService{
+) WeatherService {
+	return WeatherService{
 		locationResolver: locationResolver,
 		forecastProvider: forecastProvider,
 	}
@@ -47,8 +35,8 @@ func NewWeatherServiceWithCache(
 	forecastProvider ForecastProvider,
 	cacheStore ForecastCacheStore,
 	options WeatherServiceOptions,
-) RealWeatherService {
-	return RealWeatherService{
+) WeatherService {
+	return WeatherService{
 		locationResolver: locationResolver,
 		forecastProvider: forecastProvider,
 		cacheStore:       cacheStore,
@@ -56,15 +44,7 @@ func NewWeatherServiceWithCache(
 	}
 }
 
-func NewFailingWeatherService(locationResolver LocationResolver, forecastProvider ForecastProvider) FailWeatherService {
-	return FailWeatherService{
-		locationResolver: locationResolver,
-		forecastProvider: forecastProvider,
-		shouldFail:       true,
-	}
-}
-
-func (s RealWeatherService) GetWeather(
+func (s WeatherService) GetWeather(
 	ctx context.Context,
 	city string,
 	country string,
@@ -87,7 +67,7 @@ func (s RealWeatherService) GetWeather(
 	return report, nil
 }
 
-func (s RealWeatherService) getCachedWeather(
+func (s WeatherService) getCachedWeather(
 	city string,
 	country string,
 ) (domain.WeatherReport, error) {
@@ -98,7 +78,7 @@ func (s RealWeatherService) getCachedWeather(
 	return s.cacheStore.ReadReport(city, country)
 }
 
-func (s RealWeatherService) getCachedWeatherOrOriginalError(
+func (s WeatherService) getCachedWeatherOrOriginalError(
 	city string,
 	country string,
 	originalErr error,
@@ -115,7 +95,7 @@ func (s RealWeatherService) getCachedWeatherOrOriginalError(
 	return report, nil
 }
 
-func (s RealWeatherService) writeCache(
+func (s WeatherService) writeCache(
 	city string,
 	country string,
 	report domain.WeatherReport,
