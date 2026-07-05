@@ -3,7 +3,7 @@ package app
 import (
 	"context"
 
-	"github.com/nfmdev/meteo/internal/domain"
+	"github.com/nfmdev/meteo-tui/internal/domain"
 )
 
 type ForecastProvider interface {

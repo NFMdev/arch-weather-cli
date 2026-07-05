@@ -8,7 +8,7 @@ import (
 	"charm.land/bubbles/v2/textinput"
 	"charm.land/bubbles/v2/viewport"
 
-	"github.com/nfmdev/meteo/internal/domain"
+	"github.com/nfmdev/meteo-tui/internal/domain"
 )
 
 type WeatherLoader interface {

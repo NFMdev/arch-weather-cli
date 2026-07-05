@@ -5,7 +5,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/nfmdev/meteo/internal/domain"
+	"github.com/nfmdev/meteo-tui/internal/domain"
 )
 
 func weatherSourceLabel(report domain.WeatherReport) string {

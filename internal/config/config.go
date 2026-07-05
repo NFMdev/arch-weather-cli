@@ -1,6 +1,6 @@
 package config
 
-import "github.com/nfmdev/meteo/internal/domain"
+import "github.com/nfmdev/meteo-tui/internal/domain"
 
 const (
 	AppName        = "meteo-tui"

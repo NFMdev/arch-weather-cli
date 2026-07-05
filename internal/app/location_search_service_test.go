@@ -5,7 +5,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/nfmdev/meteo/internal/domain"
+	"github.com/nfmdev/meteo-tui/internal/domain"
 )
 
 var errTestLocationSearch = errors.New("location search failed")

@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	meteoConfig "github.com/nfmdev/meteo/internal/config"
+	meteoConfig "github.com/nfmdev/meteo-tui/internal/config"
 )
 
 func TestResolveStartupOptionsUsesFallbackWhenNoConfigAndNoFlags(t *testing.T) {

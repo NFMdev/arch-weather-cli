@@ -9,12 +9,18 @@ import (
 
 	tea "charm.land/bubbletea/v2"
 
-	"github.com/nfmdev/meteo/internal/app"
-	forecastCache "github.com/nfmdev/meteo/internal/cache"
-	meteoConfig "github.com/nfmdev/meteo/internal/config"
-	"github.com/nfmdev/meteo/internal/location"
-	"github.com/nfmdev/meteo/internal/tui"
-	"github.com/nfmdev/meteo/internal/weather/openmeteo"
+	"github.com/nfmdev/meteo-tui/internal/app"
+	forecastCache "github.com/nfmdev/meteo-tui/internal/cache"
+	meteoConfig "github.com/nfmdev/meteo-tui/internal/config"
+	"github.com/nfmdev/meteo-tui/internal/location"
+	"github.com/nfmdev/meteo-tui/internal/tui"
+	"github.com/nfmdev/meteo-tui/internal/weather/openmeteo"
+)
+
+var (
+	version = "dev"
+	commit  = "none"
+	date    = "unknown"
 )
 
 func main() {
@@ -24,8 +30,14 @@ func main() {
 	cacheDir := flag.String("cache", "", "custom forecast cache directory")
 	initConfig := flag.Bool("init-config", false, "create or update the config file and exit")
 	offline := flag.Bool("offline", false, "use cached forecast data only")
+	showVersion := flag.Bool("version", false, "print version and exit")
 
 	flag.Parse()
+
+	if *showVersion {
+		fmt.Fprintf(os.Stdout, "meteo %s\ncommit: %s\nbuilt: %s\n", version, commit, date)
+		return
+	}
 
 	resolvedOptions, err := resolveStartupOptions(startupOptions{
 		city:       *city,

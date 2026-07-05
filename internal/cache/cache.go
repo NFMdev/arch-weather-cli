@@ -3,7 +3,7 @@ package cache
 import (
 	"time"
 
-	"github.com/nfmdev/meteo/internal/domain"
+	"github.com/nfmdev/meteo-tui/internal/domain"
 )
 
 const (

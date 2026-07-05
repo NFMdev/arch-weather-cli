@@ -4,7 +4,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/nfmdev/meteo/internal/domain"
+	"github.com/nfmdev/meteo-tui/internal/domain"
 )
 
 func TestMapForecastResponseMapsCurrentWeather(t *testing.T) {

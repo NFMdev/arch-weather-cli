@@ -1,9 +1,38 @@
 # Meteo TUI
 
 Meteo TUI is an interactive terminal weather dashboard built in Go for Linux terminal environments.
-Version: `v0.7.0`
 
-## Run
+## Install
+
+### GitHub release archive
+
+Download the archive for your Linux architecture from:
+
+`https://github.com/NFMdev/meteo-tui/releases`
+
+Verify the download with the release checksum file:
+
+```bash
+sha256sum -c meteo_<version>_checksums.txt --ignore-missing
+```
+
+Install the binary:
+
+```bash
+tar -xzf meteo_<version>_linux_amd64.tar.gz
+sudo install -m 0755 meteo /usr/local/bin/meteo
+meteo --version
+```
+
+Use the `linux_arm64` archive instead of `linux_amd64` on ARM64 systems.
+
+### Go install
+
+```bash
+go install github.com/nfmdev/meteo-tui/cmd/meteo@latest
+```
+
+## Run from source
 
 ```bash
 go run ./cmd/meteo --city Copenhagen --country DK
@@ -50,9 +79,9 @@ go run ./cmd/meteo --city Madrid --country ES
 | Esc | go back |
 
 ## Requirements
-- Go
-- Internet connection
-- Terminal with enough size for the TUI
+- Linux terminal with enough size for the TUI
+- Internet connection for live weather and location search
+- Go, only when installing with `go install` or running from source
 
 ## Configuration
 Meteo TUI supports a local configuration file for storing default location and favorite locations.
@@ -151,7 +180,7 @@ meteo --city Copenhagen --country DK --cache /tmp/meteo-cache
 | --init-config | Create or update config and exit |
 | --cache | Custom forecast cache directory |
 | --offline | Use cached forecast data only |
-| --fail | Simulate provider failure for development/testing |
+| --version | Print version metadata and exit |
 
 ## Built With
 - Go

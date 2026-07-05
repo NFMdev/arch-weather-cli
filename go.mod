@@ -1,4 +1,4 @@
-module github.com/nfmdev/meteo
+module github.com/nfmdev/meteo-tui
 
 go 1.26.3
 

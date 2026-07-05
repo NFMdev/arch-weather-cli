@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"strings"
 
-	forecastCache "github.com/nfmdev/meteo/internal/cache"
-	meteoConfig "github.com/nfmdev/meteo/internal/config"
+	forecastCache "github.com/nfmdev/meteo-tui/internal/cache"
+	meteoConfig "github.com/nfmdev/meteo-tui/internal/config"
 )
 
 const (

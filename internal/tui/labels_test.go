@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/nfmdev/meteo/internal/domain"
+	"github.com/nfmdev/meteo-tui/internal/domain"
 )
 
 func TestWeatherSourceLabelFreshOpenMeteo(t *testing.T) {
