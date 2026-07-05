@@ -5,7 +5,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/nfmdev/meteo/internal/domain"
+	"github.com/nfmdev/meteo-tui/internal/domain"
 )
 
 func (m Model) renderCurrentWeather(width int, height int) string {

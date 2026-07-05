@@ -6,7 +6,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/nfmdev/meteo/internal/domain"
+	"github.com/nfmdev/meteo-tui/internal/domain"
 )
 
 func TestOpenMeteoSearcherSearchReturnsLocationCandidates(t *testing.T) {

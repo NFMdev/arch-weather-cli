@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"strings"
 
-	meteoConfig "github.com/nfmdev/meteo/internal/config"
-	"github.com/nfmdev/meteo/internal/domain"
+	meteoConfig "github.com/nfmdev/meteo-tui/internal/config"
+	"github.com/nfmdev/meteo-tui/internal/domain"
 )
 
 type LocationPreferencesService interface {

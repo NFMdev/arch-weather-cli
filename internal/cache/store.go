@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/nfmdev/meteo/internal/domain"
+	"github.com/nfmdev/meteo-tui/internal/domain"
 )
 
 type ForecastStore struct {

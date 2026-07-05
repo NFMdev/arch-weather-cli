@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/nfmdev/meteo/internal/domain"
+	"github.com/nfmdev/meteo-tui/internal/domain"
 )
 
 func TestForecastStoreWriteAndReadForecast(t *testing.T) {

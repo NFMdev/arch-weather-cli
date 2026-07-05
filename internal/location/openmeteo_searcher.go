@@ -8,7 +8,7 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/nfmdev/meteo/internal/domain"
+	"github.com/nfmdev/meteo-tui/internal/domain"
 )
 
 const defaultOpenMeteoSearchBaseURL = "https://geocoding-api.open-meteo.com/v1/search"

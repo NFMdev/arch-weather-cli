@@ -6,8 +6,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	meteoConfig "github.com/nfmdev/meteo/internal/config"
-	"github.com/nfmdev/meteo/internal/domain"
+	meteoConfig "github.com/nfmdev/meteo-tui/internal/config"
+	"github.com/nfmdev/meteo-tui/internal/domain"
 )
 
 func TestNewConfigLocationPreferencesServiceRejectsEmptyPath(t *testing.T) {

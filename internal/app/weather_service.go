@@ -4,7 +4,7 @@ import (
 	"context"
 	"errors"
 
-	"github.com/nfmdev/meteo/internal/domain"
+	"github.com/nfmdev/meteo-tui/internal/domain"
 )
 
 var ErrWeatherUnavailable = errors.New("weather data is currently unavailable")

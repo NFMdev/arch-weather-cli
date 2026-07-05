@@ -3,7 +3,7 @@ package tui
 import (
 	"testing"
 
-	"github.com/nfmdev/meteo/internal/domain"
+	"github.com/nfmdev/meteo-tui/internal/domain"
 )
 
 func TestSelectedSavedLocationReturnsSelectedFavorite(t *testing.T) {
